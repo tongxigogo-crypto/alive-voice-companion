@@ -1,0 +1,624 @@
+{
+  "version": "3.0",
+  "name": "阿美伴学版 四层精灵资源",
+  "date": "2026-12-16",
+  "screen": {
+    "w": 320,
+    "h": 240
+  },
+  "character": {
+    "x": 60,
+    "y": 6,
+    "w": 200,
+    "h": 200
+  },
+  "status_bar": {
+    "y": 210,
+    "h": 30,
+    "texts": {
+      "idle": "待机",
+      "listening": "聆听中",
+      "speaking": "说话中"
+    }
+  },
+  "layers": {
+    "eyes": {
+      "neutral": {
+        "file": "layers/v3/eyes_neutral.png",
+        "x": 57,
+        "y": 104,
+        "w": 84,
+        "h": 28
+      },
+      "happy": {
+        "file": "layers/v3/eyes_happy.png",
+        "x": 57,
+        "y": 101,
+        "w": 86,
+        "h": 36
+      },
+      "laughing": {
+        "file": "layers/v3/eyes_laughing.png",
+        "x": 62,
+        "y": 107,
+        "w": 77,
+        "h": 24
+      },
+      "winking": {
+        "file": "layers/v3/eyes_winking.png",
+        "x": 57,
+        "y": 105,
+        "w": 83,
+        "h": 27
+      },
+      "confident": {
+        "file": "layers/v3/eyes_confident.png",
+        "x": 57,
+        "y": 104,
+        "w": 83,
+        "h": 28
+      },
+      "thinking": {
+        "file": "layers/v3/eyes_thinking.png",
+        "x": 57,
+        "y": 104,
+        "w": 83,
+        "h": 28
+      },
+      "surprised": {
+        "file": "layers/v3/eyes_surprised.png",
+        "x": 57,
+        "y": 101,
+        "w": 87,
+        "h": 36
+      },
+      "confused": {
+        "file": "layers/v3/eyes_confused.png",
+        "x": 57,
+        "y": 103,
+        "w": 85,
+        "h": 31
+      },
+      "sad": {
+        "file": "layers/v3/eyes_sad.png",
+        "x": 57,
+        "y": 105,
+        "w": 85,
+        "h": 27
+      }
+    },
+    "shades": {
+      "neutral": {
+        "file": "layers/v3/shades_neutral.png",
+        "x": 48,
+        "y": 30,
+        "w": 105,
+        "h": 38
+      },
+      "happy": {
+        "file": "layers/v3/shades_happy.png",
+        "x": 48,
+        "y": 26,
+        "w": 105,
+        "h": 36
+      },
+      "laughing": {
+        "file": "layers/v3/shades_laughing.png",
+        "x": 48,
+        "y": 32,
+        "w": 107,
+        "h": 36
+      },
+      "winking": {
+        "file": "layers/v3/shades_winking.png",
+        "x": 49,
+        "y": 31,
+        "w": 106,
+        "h": 37
+      },
+      "confident": {
+        "file": "layers/v3/shades_confident.png",
+        "x": 48,
+        "y": 30,
+        "w": 105,
+        "h": 38
+      },
+      "thinking": {
+        "file": "layers/v3/shades_thinking.png",
+        "x": 48,
+        "y": 31,
+        "w": 105,
+        "h": 37
+      },
+      "surprised": {
+        "file": "layers/v3/shades_surprised.png",
+        "x": 48,
+        "y": 18,
+        "w": 106,
+        "h": 36
+      },
+      "embarrassed": {
+        "file": "layers/v3/shades_embarrassed.png",
+        "x": 54,
+        "y": 97,
+        "w": 92,
+        "h": 41
+      },
+      "confused": {
+        "file": "layers/v3/shades_confused.png",
+        "x": 48,
+        "y": 31,
+        "w": 105,
+        "h": 37
+      },
+      "sad": {
+        "file": "layers/v3/shades_sad.png",
+        "x": 109,
+        "y": 153,
+        "w": 79,
+        "h": 47
+      },
+      "sleepy": {
+        "file": "layers/v3/shades_sleepy.png",
+        "x": 37,
+        "y": 94,
+        "w": 127,
+        "h": 45
+      },
+      "cool": {
+        "file": "layers/v3/shades_cool.png",
+        "x": 45,
+        "y": 98,
+        "w": 110,
+        "h": 35
+      }
+    },
+    "mouths": {
+      "neutral": {
+        "file": "layers/v3/mouths_neutral.png",
+        "x": 91,
+        "y": 129,
+        "w": 18,
+        "h": 7
+      },
+      "neutral_1": {
+        "file": "layers/v3/mouths_neutral_1.png",
+        "x": 92,
+        "y": 129,
+        "w": 15,
+        "h": 7
+      },
+      "neutral_2": {
+        "file": "layers/v3/mouths_neutral_2.png",
+        "x": 91,
+        "y": 127,
+        "w": 18,
+        "h": 10
+      },
+      "neutral_3": {
+        "file": "layers/v3/mouths_neutral_3.png",
+        "x": 89,
+        "y": 125,
+        "w": 23,
+        "h": 15
+      },
+      "neutral_4": {
+        "file": "layers/v3/mouths_neutral_4.png",
+        "x": 87,
+        "y": 123,
+        "w": 27,
+        "h": 20
+      },
+      "happy": {
+        "file": "layers/v3/mouths_happy.png",
+        "x": 87,
+        "y": 123,
+        "w": 27,
+        "h": 20
+      },
+      "laughing": {
+        "file": "layers/v3/mouths_laughing.png",
+        "x": 86,
+        "y": 122,
+        "w": 28,
+        "h": 21
+      },
+      "winking": {
+        "file": "layers/v3/mouths_winking.png",
+        "x": 88,
+        "y": 125,
+        "w": 25,
+        "h": 14
+      },
+      "confident": {
+        "file": "layers/v3/mouths_confident.png",
+        "x": 83,
+        "y": 123,
+        "w": 35,
+        "h": 18
+      },
+      "thinking": {
+        "file": "layers/v3/mouths_thinking.png",
+        "x": 93,
+        "y": 127,
+        "w": 14,
+        "h": 9
+      },
+      "thinking_2": {
+        "file": "layers/v3/mouths_thinking_2.png",
+        "x": 94,
+        "y": 128,
+        "w": 12,
+        "h": 9
+      },
+      "thinking_3": {
+        "file": "layers/v3/mouths_thinking_3.png",
+        "x": 92,
+        "y": 126,
+        "w": 16,
+        "h": 13
+      },
+      "thinking_4": {
+        "file": "layers/v3/mouths_thinking_4.png",
+        "x": 90,
+        "y": 123,
+        "w": 20,
+        "h": 18
+      },
+      "surprised": {
+        "file": "layers/v3/mouths_surprised.png",
+        "x": 90,
+        "y": 123,
+        "w": 21,
+        "h": 19
+      },
+      "embarrassed": {
+        "file": "layers/v3/mouths_embarrassed.png",
+        "x": 87,
+        "y": 127,
+        "w": 27,
+        "h": 10
+      },
+      "confused": {
+        "file": "layers/v3/mouths_confused.png",
+        "x": 87,
+        "y": 128,
+        "w": 25,
+        "h": 8
+      },
+      "sad": {
+        "file": "layers/v3/mouths_sad.png",
+        "x": 91,
+        "y": 128,
+        "w": 18,
+        "h": 8
+      },
+      "sad_1": {
+        "file": "layers/v3/mouths_sad_1.png",
+        "x": 93,
+        "y": 129,
+        "w": 14,
+        "h": 7
+      },
+      "sad_2": {
+        "file": "layers/v3/mouths_sad_2.png",
+        "x": 93,
+        "y": 128,
+        "w": 15,
+        "h": 9
+      },
+      "sad_3": {
+        "file": "layers/v3/mouths_sad_3.png",
+        "x": 91,
+        "y": 126,
+        "w": 18,
+        "h": 13
+      },
+      "sad_4": {
+        "file": "layers/v3/mouths_sad_4.png",
+        "x": 89,
+        "y": 124,
+        "w": 23,
+        "h": 17
+      },
+      "sleepy": {
+        "file": "layers/v3/mouths_sleepy.png",
+        "x": 95,
+        "y": 128,
+        "w": 12,
+        "h": 8
+      },
+      "sleepy_2": {
+        "file": "layers/v3/mouths_sleepy_2.png",
+        "x": 95,
+        "y": 128,
+        "w": 10,
+        "h": 8
+      },
+      "sleepy_3": {
+        "file": "layers/v3/mouths_sleepy_3.png",
+        "x": 93,
+        "y": 127,
+        "w": 14,
+        "h": 11
+      },
+      "sleepy_4": {
+        "file": "layers/v3/mouths_sleepy_4.png",
+        "x": 92,
+        "y": 125,
+        "w": 17,
+        "h": 15
+      },
+      "cool": {
+        "file": "layers/v3/mouths_cool.png",
+        "x": 87,
+        "y": 126,
+        "w": 26,
+        "h": 13
+      }
+    },
+    "symbols": {
+      "happy": {
+        "file": "layers/v3/symbols_happy.png",
+        "x": 12,
+        "y": 40,
+        "w": 180,
+        "h": 125
+      },
+      "laughing": {
+        "file": "layers/v3/symbols_laughing.png",
+        "x": 159,
+        "y": 31,
+        "w": 30,
+        "h": 138
+      },
+      "confident": {
+        "file": "layers/v3/symbols_confident.png",
+        "x": 148,
+        "y": 128,
+        "w": 49,
+        "h": 48
+      },
+      "thinking": {
+        "file": "layers/v3/symbols_thinking.png",
+        "x": 151,
+        "y": 126,
+        "w": 41,
+        "h": 42
+      },
+      "surprised": {
+        "file": "layers/v3/symbols_surprised.png",
+        "x": 150,
+        "y": 11,
+        "w": 45,
+        "h": 48
+      },
+      "embarrassed": {
+        "file": "layers/v3/symbols_embarrassed.png",
+        "x": 18,
+        "y": 124,
+        "w": 167,
+        "h": 39
+      },
+      "confused": {
+        "file": "layers/v3/symbols_confused.png",
+        "x": 149,
+        "y": 124,
+        "w": 45,
+        "h": 40
+      },
+      "sleepy": {
+        "file": "layers/v3/symbols_sleepy.png",
+        "x": 145,
+        "y": 13,
+        "w": 51,
+        "h": 41
+      },
+      "cool": {
+        "file": "layers/v3/symbols_cool.png",
+        "x": 154,
+        "y": 123,
+        "w": 25,
+        "h": 27
+      }
+    },
+    "base": {
+      "file": "layers/v3/base_ame.png",
+      "x": 0,
+      "y": 0,
+      "w": 200,
+      "h": 200
+    }
+  },
+  "lip_sync": {
+    "fps": 30
+  },
+  "emotions": {
+    "neutral": {
+      "index": 1,
+      "zh": "默认酷态",
+      "eyes": "neutral",
+      "shades": "neutral",
+      "mouth": "neutral",
+      "symbols": [],
+      "lip_frames": [
+        "neutral_1",
+        "neutral_2",
+        "neutral_3",
+        "neutral_4"
+      ]
+    },
+    "happy": {
+      "index": 2,
+      "zh": "开心鼓励",
+      "eyes": "happy",
+      "shades": "happy",
+      "mouth": "happy",
+      "symbols": [
+        "happy"
+      ],
+      "lip_frames": [
+        "neutral_1",
+        "neutral_2",
+        "neutral_3",
+        "neutral_4"
+      ]
+    },
+    "laughing": {
+      "index": 3,
+      "zh": "哈哈大笑",
+      "eyes": "laughing",
+      "shades": "laughing",
+      "mouth": "laughing",
+      "symbols": [
+        "laughing"
+      ],
+      "lip_frames": [
+        "neutral_1",
+        "neutral_2",
+        "neutral_3",
+        "neutral_4"
+      ]
+    },
+    "winking": {
+      "index": 4,
+      "zh": "俏皮眨眼",
+      "eyes": "winking",
+      "shades": "winking",
+      "mouth": "winking",
+      "symbols": [],
+      "lip_frames": [
+        "neutral_1",
+        "neutral_2",
+        "neutral_3",
+        "neutral_4"
+      ]
+    },
+    "confident": {
+      "index": 5,
+      "zh": "自信鼓励",
+      "eyes": "confident",
+      "shades": "confident",
+      "mouth": "confident",
+      "symbols": [
+        "confident"
+      ],
+      "lip_frames": [
+        "neutral_1",
+        "neutral_2",
+        "neutral_3",
+        "neutral_4"
+      ]
+    },
+    "thinking": {
+      "index": 6,
+      "zh": "思考引导",
+      "eyes": "thinking",
+      "shades": "thinking",
+      "mouth": "thinking",
+      "symbols": [
+        "thinking"
+      ],
+      "lip_frames": [
+        "neutral_1",
+        "thinking_2",
+        "thinking_3",
+        "thinking_4"
+      ]
+    },
+    "surprised": {
+      "index": 7,
+      "zh": "惊喜顿悟",
+      "eyes": "surprised",
+      "shades": "surprised",
+      "mouth": "surprised",
+      "symbols": [
+        "surprised"
+      ],
+      "lip_frames": [
+        "neutral_1",
+        "thinking_2",
+        "thinking_3",
+        "thinking_4"
+      ]
+    },
+    "embarrassed": {
+      "index": 8,
+      "zh": "害羞认错",
+      "eyes": null,
+      "shades": "embarrassed",
+      "mouth": "embarrassed",
+      "symbols": [
+        "embarrassed"
+      ],
+      "lip_frames": [
+        "neutral_1",
+        "thinking_2",
+        "thinking_3",
+        "thinking_4"
+      ]
+    },
+    "confused": {
+      "index": 9,
+      "zh": "疑惑不解",
+      "eyes": "confused",
+      "shades": "confused",
+      "mouth": "confused",
+      "symbols": [
+        "confused"
+      ],
+      "lip_frames": [
+        "neutral_1",
+        "thinking_2",
+        "thinking_3",
+        "thinking_4"
+      ]
+    },
+    "sad": {
+      "index": 10,
+      "zh": "温柔安慰",
+      "eyes": "sad",
+      "shades": "sad",
+      "mouth": "sad",
+      "symbols": [],
+      "lip_frames": [
+        "sad_1",
+        "sad_2",
+        "sad_3",
+        "sad_4"
+      ]
+    },
+    "sleepy": {
+      "index": 11,
+      "zh": "困倦打盹",
+      "eyes": null,
+      "shades": "sleepy",
+      "mouth": "sleepy",
+      "symbols": [
+        "sleepy"
+      ],
+      "lip_frames": [
+        "sad_1",
+        "sleepy_2",
+        "sleepy_3",
+        "sleepy_4"
+      ]
+    },
+    "cool": {
+      "index": 12,
+      "zh": "酷炫闪亮",
+      "eyes": null,
+      "shades": "cool",
+      "mouth": "cool",
+      "symbols": [
+        "cool"
+      ],
+      "lip_frames": [
+        "sad_1",
+        "sad_2",
+        "sad_3",
+        "sad_4"
+      ]
+    }
+  }
+}

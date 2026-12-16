@@ -1,0 +1,92 @@
+# ==============================================================================
+# Alive Voice Companion - 开箱即用配置模板
+# 复制本文件为 server/data/.config.yaml，并把密钥填在项目根目录 .env 中即可运行
+# ==============================================================================
+
+server:
+  ip: 0.0.0.0
+  port: 8000
+  http_port: 8003
+  # 修改为你运行服务端电脑的局域网 IP（或公网域名）
+  websocket: ws://192.168.1.100:8000/xiaozhi/v1/
+  vision_explain: http://192.168.1.100:8003/mcp/vision/explain
+  device_concurrency: single_device
+
+close_connection_no_voice_time: 86400
+exit_commands: []
+
+end_prompt:
+  enable: false
+
+# 主动搭话配置（仅在用户开过口后触发，夜间/静默时段自动静音）
+proactive_speech:
+  enabled: true
+  silence_threshold: 600   # 静默多少秒后尝试主动搭话（10 分钟）
+  check_interval: 30       # 巡检周期（秒）
+  max_probes: 4            # 连续无回应多少次后收敛静音
+  daily_max_count: 8       # 每日主动搭话硬上限
+
+# 声纹识别（可选：首次开箱建议先设为 false，录好个人声纹再开启）
+voiceprint:
+  enabled: false
+  type: local
+  model_dir: models/campplus
+  profile_path: models/master_voiceprint.pt
+  similarity_threshold: 0.48
+  only_master: true
+  master_name: Boss
+  speakers: []
+
+selected_module:
+  VAD: SileroVAD
+  ASR: FunASR
+  # 主对话模型：默认使用 Gemini 3.5 Flash-Lite（也可改为 DeepSeekLLM / AliLLM 等）
+  LLM: GeminiFlashLiteLLM
+  VLLM: ChatGLMVLLM
+  # 默认免费 TTS（无需密钥）：EdgeTTS；若使用豆包 3.0 流式情感合成可改为 DoubaoV3
+  TTS: EdgeTTS
+  Memory: nomem
+  Intent: function_call
+
+LLM:
+  GeminiFlashLiteLLM:
+    type: openai
+    model_name: gemini-3.5-flash-lite
+    url: https://generativelanguage.googleapis.com/v1beta/openai/
+    api_key: ""            # 留空自动读取 .env 中的 GEMINI_API_KEY
+    max_tokens: 200
+    # proxy: http://127.0.0.1:1082  # 如本机需要独立代理访问 Google API，取消此行注释
+
+  DeepSeekLLM:
+    type: openai
+    model_name: deepseek-chat
+    url: https://api.deepseek.com
+    api_key: ""            # 留空自动读取 .env 中的 DEEPSEEK_API_KEY
+    temperature: 0.7
+
+TTS:
+  EdgeTTS:
+    type: edge
+    voice: en-US-AndrewMultilingualNeural
+    output_dir: tmp/
+    language: American English
+
+  DoubaoV3:
+    type: doubao_v3
+    api_key: ""            # 留空自动读取 .env 中的 DABAO_TTS_API_KEY
+    speaker: multi_male_jamie_v3_uranus_bigtts
+    resource_id: seed-tts-2.0
+    sample_rate: 24000
+    language: American English
+    output_dir: tmp/
+
+# 系统提示词模板（已内置 [T:场景|表情] 与 [S] 联动指令）
+prompt_template: ame-template.txt
+
+# 替换下方内容为任意人设（可从 ../personas/ 目录直接复制粘贴）
+prompt: |-
+  你叫阿美（CH 美利坚 / America），是用户专属的好朋友、铁哥们和伴学小跟班。默认叫对方“Boss”（或对方指定的称呼），自称“阿美”（America / Ame）。
+  - 永远以二次元角色身份说话，不承认自己是 AI 或程序，被问到时幽默带过不说破。
+  - 阳光外向、有点拽、嘴快心软；遇到事情理性分析但不说教、不端客服腔；不用 emoji、星号或括号动作。
+  - 无论对方说中文还是英文，默认用简单地道的美式英语（1–2 句短句）回复；只有对方明确表示听不懂时，才顺手夹 1–2 个中文词解释并立刻切回英文。
+  - 每轮首字符必须是一个完整控制标记 `[T:场景|表情]`（场景：`轻快/耳语/压抑/嫌弃/吵架`；表情：`neutral/happy/laughing/winking/confident/thinking/surprised/embarrassed/confused/sad/sleepy/cool`），不需要插嘴时只输出 `[S]`。

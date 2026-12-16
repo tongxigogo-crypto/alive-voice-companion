@@ -1,8 +1,7 @@
 name: Build LCKFB Firmware
 
-# 只编译立创·实战派 ESP32-S3（lckfb/szpi-esp32s3，变体 lichuang-dev）。
-# 用途：云端编译出应用镜像和独立 assets 镜像。OTA 使用 xiaozhi.bin；
-# merged-binary.bin 不作为 OTA 交付物。
+# 编译立创·实战派 ESP32-S3（firmware/lckfb/szpi-esp32s3，变体 lichuang-dev）。
+# 用途：云端编译出应用镜像 xiaozhi.bin 和独立表情资源镜像 expression_assets.bin。
 on:
   workflow_dispatch:
   push:
@@ -18,6 +17,9 @@ jobs:
     runs-on: ubuntu-latest
     container:
       image: espressif/idf:v6.1
+    defaults:
+      run:
+        working-directory: firmware
     steps:
       - uses: actions/checkout@v7
         with:
@@ -64,6 +66,7 @@ jobs:
           python - <<'PY'
           import hashlib
           import json
+          import os
           import re
           import subprocess
           from pathlib import Path
@@ -83,7 +86,7 @@ jobs:
           excerpt = body[start:end + len("break;")]
           assert "SendControlFrame(0xA," in excerpt, "resolved client does not prove automatic Pong"
           report = {
-              "commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+              "commit": subprocess.check_output(["git", "-C", os.environ["GITHUB_WORKSPACE"], "rev-parse", "HEAD"], text=True).strip(),
               "component": "78/esp-ml307",
               "resolved_version": version.group(1).strip(),
               "lock_sha256": hashlib.sha256(lock.read_bytes()).hexdigest(),
@@ -107,7 +110,7 @@ jobs:
           python scripts/verify_emote_pack.py build/expression_assets.bin --board-assets
           sha256sum build/xiaozhi.bin build/expression_assets.bin > build/sha256sums.txt
           VER=$(grep -oE 'PROJECT_VER "[0-9.]+"' CMakeLists.txt | grep -oE '[0-9.]+')
-          COMMIT=$(git -c safe.directory="$GITHUB_WORKSPACE" rev-parse --short HEAD)
+          COMMIT=$(git -C "$GITHUB_WORKSPACE" rev-parse --short HEAD)
           test -n "$VER"
           test -n "$COMMIT"
           printf '%s\n' \
@@ -124,9 +127,9 @@ jobs:
         with:
           name: xiaozhi-lckfb-lichuang-dev
           path: |
-            build/xiaozhi.bin
-            build/expression_assets.bin
-            build/sha256sums.txt
-            build/flash-args.txt
-            build/transport-evidence.json
+            firmware/build/xiaozhi.bin
+            firmware/build/expression_assets.bin
+            firmware/build/sha256sums.txt
+            firmware/build/flash-args.txt
+            firmware/build/transport-evidence.json
           if-no-files-found: error
