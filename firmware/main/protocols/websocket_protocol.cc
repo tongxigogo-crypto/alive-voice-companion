@@ -1,6 +1,7 @@
 #include "websocket_protocol.h"
 #include "application.h"
 #include "board.h"
+#include "protocols/lan_discovery.h"
 #include "settings.h"
 #include "system_info.h"
 
@@ -171,23 +172,25 @@ bool WebsocketProtocol::OpenAudioChannelForEpoch(uint64_t reservation_epoch) {
     error_occurred_ = false;
 
     auto network = Board::GetInstance().GetNetwork();
-    auto websocket_owner = network->CreateWebSocket(1);
-    if (websocket_owner == nullptr) {
-        ESP_LOGE(TAG, "Failed to create websocket");
-        return false;
-    }
-    std::shared_ptr<WebSocket> websocket = std::move(websocket_owner);
-
-    if (!token.empty()) {
-        // If token not has a space, add "Bearer " prefix
-        if (token.find(" ") == std::string::npos) {
-            token = "Bearer " + token;
+    auto create_configured_ws = [&]() -> std::shared_ptr<WebSocket> {
+        auto websocket_owner = network->CreateWebSocket(1);
+        if (websocket_owner == nullptr) {
+            ESP_LOGE(TAG, "Failed to create websocket");
+            return nullptr;
         }
-        websocket->SetHeader("Authorization", token.c_str());
-    }
-    websocket->SetHeader("Protocol-Version", std::to_string(version_).c_str());
-    websocket->SetHeader("Device-Id", SystemInfo::GetMacAddress().c_str());
-    websocket->SetHeader("Client-Id", Board::GetInstance().GetUuid().c_str());
+        std::shared_ptr<WebSocket> websocket = std::move(websocket_owner);
+
+        std::string auth_token = token;
+        if (!auth_token.empty()) {
+            // If token not has a space, add "Bearer " prefix
+            if (auth_token.find(" ") == std::string::npos) {
+                auth_token = "Bearer " + auth_token;
+            }
+            websocket->SetHeader("Authorization", auth_token.c_str());
+        }
+        websocket->SetHeader("Protocol-Version", std::to_string(version_).c_str());
+        websocket->SetHeader("Device-Id", SystemInfo::GetMacAddress().c_str());
+        websocket->SetHeader("Client-Id", Board::GetInstance().GetUuid().c_str());
 
     websocket->OnData([this, epoch](const char* data, size_t len, bool binary) {
         if (epoch != connection_epoch()) {
@@ -274,13 +277,45 @@ bool WebsocketProtocol::OpenAudioChannelForEpoch(uint64_t reservation_epoch) {
             on_audio_channel_closed_();
         }
     });
+        return websocket;
+    };
+
+    std::shared_ptr<WebSocket> websocket = create_configured_ws();
+    if (websocket == nullptr) {
+        return false;
+    }
 
     ESP_LOGI(TAG, "Connecting to websocket server: %s with version: %d", url.c_str(), version_);
     if (open_cancelled_.load(std::memory_order_acquire) ||
         !IsAudioChannelOpenReservationValid(epoch)) {
         return false;
     }
-    if (auto connected = websocket->Connect(url.c_str()); !connected) {
+    auto connected = websocket->Connect(url.c_str());
+    if (!connected && !open_cancelled_.load(std::memory_order_acquire) &&
+        IsAudioChannelOpenReservationValid(epoch) && xiaozhi::IsLocalLanUrl(url)) {
+        xiaozhi::LanDiscoveryResult found;
+        if (xiaozhi::DiscoverLanServer(found)) {
+            if (!found.ota_url.empty()) {
+                Settings wifi_settings("wifi", true);
+                if (wifi_settings.GetString("ota_url") != found.ota_url) {
+                    wifi_settings.SetString("ota_url", found.ota_url);
+                }
+            }
+            if (!found.ws_url.empty() && found.ws_url != url) {
+                Settings ws_settings("websocket", true);
+                ws_settings.SetString("url", found.ws_url);
+                url = found.ws_url;
+                websocket.reset();
+                websocket = create_configured_ws();
+                if (websocket == nullptr) {
+                    return false;
+                }
+                ESP_LOGI(TAG, "Retrying websocket server via LAN discovery: %s", url.c_str());
+                connected = websocket->Connect(url.c_str());
+            }
+        }
+    }
+    if (!connected) {
         ESP_LOGE(TAG, "Failed to connect to websocket server: %s",
                  connected.error().ToString().c_str());
         SetError(Lang::Strings::SERVER_NOT_CONNECTED, url);

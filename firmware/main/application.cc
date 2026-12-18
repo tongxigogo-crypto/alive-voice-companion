@@ -33,6 +33,7 @@
 #include "mcp_server.h"
 #include "mqtt_protocol.h"
 #include "network_time.h"
+#include "protocols/lan_discovery.h"
 #include "settings.h"
 #include "system_info.h"
 #include "text_glyph_payload.h"
@@ -551,15 +552,20 @@ void Application::CheckNewVersion() {
     int retry_count = 0;
     int retry_delay = 10;  // Initial retry delay in seconds
 
+    const bool lan_mode = xiaozhi::IsLocalLanUrl(ota_->GetCheckVersionUrl());
+
     auto& board = Board::GetInstance();
     while (true) {
+        if (GetDeviceState() == kDeviceStateWifiConfiguring) {
+            return;
+        }
         auto display = board.GetDisplay();
         display->SetStatus(Lang::Strings::CHECKING_NEW_VERSION);
 
         auto check = ota_->CheckVersion();
         if (!check) {
             retry_count++;
-            if (retry_count >= MAX_RETRY) {
+            if (!lan_mode && retry_count >= MAX_RETRY) {
                 ESP_LOGE(TAG, "Too many retries, exit version check");
                 return;
             }
@@ -581,17 +587,26 @@ void Application::CheckNewVersion() {
                 alert_message_length >= static_cast<int>(sizeof(buffer))) {
                 snprintf(buffer, sizeof(buffer), "%s", err.Message());
             }
-            Alert(Lang::Strings::ERROR, buffer, "cloud_off", Lang::Sounds::OGG_EXCLAMATION);
+            const char* alert_sound =
+                (!lan_mode || retry_count <= 2) ? Lang::Sounds::OGG_EXCLAMATION : "";
+            Alert(Lang::Strings::ERROR, buffer, "cloud_off", alert_sound);
 
             ESP_LOGW(TAG, "Check new version failed, retry in %d seconds (%d/%d)", retry_delay,
                      retry_count, MAX_RETRY);
             for (int i = 0; i < retry_delay; i++) {
                 vTaskDelay(pdMS_TO_TICKS(1000));
-                if (GetDeviceState() == kDeviceStateIdle) {
+                const auto cur_state = GetDeviceState();
+                if (cur_state == kDeviceStateWifiConfiguring) {
+                    return;
+                }
+                if (cur_state == kDeviceStateIdle) {
                     break;
                 }
             }
             retry_delay *= 2;  // Double the retry delay
+            if (lan_mode && retry_delay > 30) {
+                retry_delay = 30;
+            }
             continue;
         }
         retry_count = 0;

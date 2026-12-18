@@ -613,7 +613,8 @@ def get_vision_url(config: dict) -> str:
     """
     server_config = config.get("server", {})
     vision_explain = server_config.get("vision_explain", "")
-    if not vision_explain or "你的" in vision_explain:
+    normalized = vision_explain.strip().lower() if isinstance(vision_explain, str) else ""
+    if not normalized or normalized in ("auto", "lan") or "你的" in vision_explain:
         local_ip = get_local_ip()
         port = int(server_config.get("http_port", 8003))
         vision_explain = f"http://{local_ip}:{port}/mcp/vision/explain"

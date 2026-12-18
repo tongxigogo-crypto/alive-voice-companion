@@ -35,6 +35,7 @@ jobs:
           export PYTHONPATH="/tmp/xiaofeiyu-hostdeps"
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           python -m unittest discover -s scripts/tests -p 'test_connection_recovery*.py' -v
+          python -m unittest discover -s scripts/tests -p 'test_lan_discovery_runner.py' -v
           python -m unittest discover -s scripts/tests -p 'test_touch_gesture_runner.py' -v
           python -m unittest discover -s scripts/tests -p 'test_ui_sound_arbiter_runner.py' -v
           python -m unittest discover -s scripts/tests -p 'test_settings_runner.py' -v

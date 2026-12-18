@@ -1,6 +1,7 @@
 #include "ota.h"
 #include "assets/lang_config.h"
 #include "network_time.h"
+#include "protocols/lan_discovery.h"
 #include "settings.h"
 #include "system_info.h"
 
@@ -114,7 +115,30 @@ NetworkResult<> Ota::CheckVersion() {
     http->SetContent(std::move(data));
 
     ESP_LOGI(TAG, "OTA request starting after TLS clock gate");
-    if (auto opened = http->Open(method, url); !opened) {
+    auto opened = http->Open(method, url);
+    if (!opened && xiaozhi::IsLocalLanUrl(url)) {
+        xiaozhi::LanDiscoveryResult found;
+        if (xiaozhi::DiscoverLanServer(found)) {
+            if (!found.ota_url.empty() && found.ota_url != url) {
+                Settings wifi_settings("wifi", true);
+                wifi_settings.SetString("ota_url", found.ota_url);
+                url = found.ota_url;
+            }
+            if (!found.ws_url.empty()) {
+                Settings ws_settings("websocket", true);
+                if (ws_settings.GetString("url") != found.ws_url) {
+                    ws_settings.SetString("url", found.ws_url);
+                }
+            }
+            http->Close();
+            http = SetupHttp();
+            std::string retry_data = board.GetSystemInfoJson();
+            method = retry_data.length() > 0 ? "POST" : "GET";
+            http->SetContent(std::move(retry_data));
+            opened = http->Open(method, url);
+        }
+    }
+    if (!opened) {
         ESP_LOGE(TAG, "Failed to open HTTP connection: %s", opened.error().ToString().c_str());
         return opened;
     }

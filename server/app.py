@@ -28,6 +28,7 @@ from config.settings import load_config
 from config.logger import setup_logging
 from core.utils.util import get_local_ip, validate_mcp_endpoint
 from core.http_server import SimpleHttpServer
+from core.lan_discovery import LanDiscoveryServer
 from core.websocket_server import WebSocketServer
 from core.utils.util import check_ffmpeg_installed
 from core.utils.gc_manager import get_gc_manager
@@ -86,6 +87,9 @@ async def main():
     # 启动 Simple http 服务器
     ota_server = SimpleHttpServer(config)
     ota_task = asyncio.create_task(ota_server.start())
+    # 启动局域网自动发现 UDP 应答
+    discovery_server = LanDiscoveryServer(config)
+    await discovery_server.start()
 
     read_config_from_api = config.get("read_config_from_api", False)
     port = int(config["server"].get("http_port", 8003))
@@ -139,6 +143,8 @@ async def main():
     except asyncio.CancelledError:
         print("任务被取消，清理资源中...")
     finally:
+        # 停止局域网自动发现应答
+        await discovery_server.stop()
         # 停止全局GC管理器
         await gc_manager.stop()
 

@@ -12,6 +12,7 @@ from aiohttp import web
 
 from core.utils.device_access import auth_mode, registered_paired_device, authenticate_device
 from core.auth import AuthManager, AuthenticationError
+from core.lan_discovery import is_private_lan_ipv4
 from core.utils.util import get_local_ip, get_vision_url
 from core.api.base_handler import BaseHandler
 
@@ -36,11 +37,28 @@ def _is_private_lan_host(hostname: str) -> bool:
     host = hostname.strip("[]").lower()
     if host == "localhost":
         return True
+    if is_private_lan_ipv4(host, allow_loopback=True):
+        return True
     try:
         ip = ipaddress.ip_address(host)
     except ValueError:
         return False
-    return ip.is_loopback or ip.is_private or ip.is_link_local
+    return ip.is_loopback or ip.is_link_local
+
+
+def _resolve_live_lan_ip(local_ip: str, request=None) -> str:
+    """Prefer the server interface IP that accepted this HTTP request."""
+    transport = getattr(request, "transport", None)
+    if transport is not None and hasattr(transport, "get_extra_info"):
+        try:
+            sockname = transport.get_extra_info("sockname")
+            if isinstance(sockname, (tuple, list)) and sockname and isinstance(sockname[0], str):
+                sock_ip = sockname[0]
+                if is_private_lan_ipv4(sock_ip, allow_loopback=False):
+                    return sock_ip
+        except Exception:
+            pass
+    return local_ip
 
 
 def _is_higher_version(a: str, b: str) -> bool:
@@ -145,6 +163,11 @@ class OTAHandler(BaseHandler):
         mode = auth_mode(self.config)
         if mode not in ("legacy", "paired_device"):
             raise ValueError("Unsupported authentication mode")
+        if isinstance(configured, str) and configured.strip().lower() in ("auto", "lan", "ws://auto"):
+            effective_ip = _resolve_live_lan_ip(local_ip, request=request)
+            if not _is_private_lan_host(effective_ip):
+                raise ValueError("Auto LAN mode requires a private LAN IPv4 address")
+            return f"ws://{effective_ip}:{port}/xiaozhi/v1/"
         if isinstance(configured, str) and configured:
             parsed = urlsplit(configured)
             if parsed.scheme in ("ws", "wss") and parsed.hostname and "你的" not in configured:

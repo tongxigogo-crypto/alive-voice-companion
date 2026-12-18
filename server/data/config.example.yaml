@@ -7,9 +7,12 @@ server:
   ip: 0.0.0.0
   port: 8000
   http_port: 8003
-  # 修改为你运行服务端电脑的局域网 IP（或公网域名）
-  websocket: ws://192.168.1.100:8000/xiaozhi/v1/
-  vision_explain: http://192.168.1.100:8003/mcp/vision/explain
+  # 局域网零配置（推荐保持 auto）：自动跟随电脑最新局域网 IP，无需固定路由器 IP；
+  # 若部署在公网服务器或使用反向代理域名，再改为 wss://你的域名/xiaozhi/v1/
+  websocket: auto
+  vision_explain: auto
+  discovery_enabled: true
+  discovery_port: 8004
   device_concurrency: single_device
 
 close_connection_no_voice_time: 86400
