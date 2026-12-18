@@ -587,8 +587,9 @@ void Application::CheckNewVersion() {
                 alert_message_length >= static_cast<int>(sizeof(buffer))) {
                 snprintf(buffer, sizeof(buffer), "%s", err.Message());
             }
-            const char* alert_sound =
-                (!lan_mode || retry_count <= 2) ? Lang::Sounds::OGG_EXCLAMATION : "";
+            const std::string_view alert_sound =
+                (!lan_mode || retry_count <= 2) ? Lang::Sounds::OGG_EXCLAMATION
+                                                : std::string_view{};
             Alert(Lang::Strings::ERROR, buffer, "cloud_off", alert_sound);
 
             ESP_LOGW(TAG, "Check new version failed, retry in %d seconds (%d/%d)", retry_delay,
